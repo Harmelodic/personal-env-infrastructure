@@ -76,6 +76,11 @@ resource "google_sql_database_instance" "apps" {
     }
 
     database_flags {
+      name  = "log_error_verbosity"
+      value = "default"
+    }
+
+    database_flags {
       name  = "log_hostname"
       value = "on"
     }
@@ -94,7 +99,7 @@ resource "google_sql_database_instance" "apps" {
 
     database_flags {
       name  = "log_statement"
-      value = "all"
+      value = "mod" // Log all DDL and data-modifying statements (INSERT, UPDATE, DELETE, etc.)
     }
 
     # checkov:skip=CKV_GCP_110: TODO: Review if applicable
