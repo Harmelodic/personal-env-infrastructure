@@ -35,7 +35,7 @@ resource "google_sql_database_instance" "apps" {
     availability_type     = "ZONAL"
     tier                  = var.apps_database_machine_tier
     disk_autoresize       = true
-    disk_autoresize_limit = 0
+    disk_autoresize_limit = 0 # 0 == no limit
     disk_size             = var.apps_database_disk_size
     disk_type             = "PD_SSD"
     pricing_plan          = "PER_USE"
@@ -130,7 +130,7 @@ resource "google_sql_database_instance" "apps" {
 
   lifecycle {
     ignore_changes = [
-      settings[0].disk_size
+      settings[0].disk_size # Ignore to allow disk autoresizing.
     ]
   }
 }
