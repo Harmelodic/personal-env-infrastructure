@@ -48,14 +48,13 @@ resource "google_container_cluster" "apps" {
   enable_legacy_abac          = false
   enable_shielded_nodes       = true
   enable_tpu                  = false
-  initial_node_count          = 1
+  initial_node_count          = 0 # No default node pool, instead using node pool defined via Terraform.
   location                    = var.apps_gke_location
   logging_service             = "logging.googleapis.com/kubernetes"
   min_master_version          = "1.36"
   name                        = "apps"
   network                     = google_compute_network.main.id
   project                     = google_project.apps.project_id
-  remove_default_node_pool    = true
   subnetwork                  = google_compute_subnetwork.apps.id
 
   resource_labels = {
