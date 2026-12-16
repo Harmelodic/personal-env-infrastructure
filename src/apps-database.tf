@@ -24,7 +24,7 @@ resource "google_sql_database_instance" "apps" {
   ]
 
   # checkov:skip=CKV_GCP_79: TODO: Waiting on GCP to fix their later versions of Postgres Cloud SQL.
-  database_version    = "POSTGRES_14"
+  database_version    = "POSTGRES_18"
   deletion_protection = false
   name                = "apps"
   project             = google_project.apps.project_id
