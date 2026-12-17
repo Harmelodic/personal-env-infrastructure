@@ -44,12 +44,12 @@ resource "google_container_cluster" "apps" {
   # checkov:skip=CKV_GCP_61: TODO: Review need for flow logs / intranode visibility
   # checkov:skip=CKV_GCP_69: Node pool is defined elsewhere
   description                 = "GKE Cluster for personal projects"
-  deletion_protection         = false # Allow cluster to just be recreated. Workloads should be stateless.
+  deletion_protection         = false # Allow cluster to just be recreated. `apps` workloads should be stateless.
   enable_intranode_visibility = false
   enable_legacy_abac          = false
   enable_shielded_nodes       = true
   enable_tpu                  = false
-  initial_node_count          = 1
+  initial_node_count          = 0 # No default node pool - instead use Terraform-defined node pool.
   location                    = var.apps_gke_location
   logging_service             = "logging.googleapis.com/kubernetes"
   min_master_version          = "1.36"
