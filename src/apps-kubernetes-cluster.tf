@@ -44,6 +44,7 @@ resource "google_container_cluster" "apps" {
   # checkov:skip=CKV_GCP_61: TODO: Review need for flow logs / intranode visibility
   # checkov:skip=CKV_GCP_69: Node pool is defined elsewhere
   description                 = "GKE Cluster for personal projects"
+  deletion_protection         = false # Allow cluster to just be recreated. Workloads should be stateless.
   enable_intranode_visibility = false
   enable_legacy_abac          = false
   enable_shielded_nodes       = true
